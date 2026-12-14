@@ -3,6 +3,6 @@
 --   - Output: missing_release_date_count
 --   - Order sensitive: no
 
-SELECT COUNT(*) as missing_release_date_count
+SELECT COUNT(*) AS missing_release_date_count
 FROM movie
 WHERE release_date IS NULL;

@@ -5,5 +5,5 @@
 
 SELECT DISTINCT locale
 FROM movie
-WHERE locale IS NOT NULL AND locale != ''
+WHERE locale IS NOT NULL AND locale <> ''
 ORDER BY locale ASC;

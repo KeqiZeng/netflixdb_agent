@@ -5,5 +5,5 @@
 
 SELECT id, title, release_date
 FROM movie
-WHERE release_date BETWEEN DATE '2024-01-01' AND DATE '2024-12-31'
+WHERE release_date >= DATE '2024-01-01' AND release_date < DATE '2024-12-31'
 ORDER BY release_date ASC, id ASC;
