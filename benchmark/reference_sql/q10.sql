@@ -9,19 +9,13 @@
 SELECT
     CASE
         WHEN runtime < 60 THEN 'Short'
-        WHEN runtime >= 60 AND runtime < 120 THEN 'Standard'
-        WHEN runtime >= 120 AND runtime < 180 THEN 'Long'
-        WHEN runtime >= 180 THEN 'Extended'
+        WHEN runtime < 120 THEN 'Standard'
+        WHEN runtime < 180 THEN 'Long'
+        ELSE 'Extended'
     END AS runtime_category,
     COUNT(*) AS movie_count,
-    ROUND(100 * COUNT(*) / (SELECT COUNT(runtime) FROM movie), 2) AS percentage
+    ROUND(100.0 * COUNT(*) / (SELECT COUNT(runtime) FROM movie), 2) AS percentage
 FROM movie
-GROUP BY
-    CASE
-        WHEN runtime < 60 THEN 'Short'
-        WHEN runtime >= 60 AND runtime < 120 THEN 'Standard'
-        WHEN runtime >= 120 AND runtime < 180 THEN 'Long'
-        WHEN runtime >= 180 THEN 'Extended'
-    END
-HAVING COUNT(*) > 0
+WHERE runtime IS NOT NULL
+GROUP BY runtime_category
 ORDER BY percentage DESC, runtime_category ASC;

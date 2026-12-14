@@ -9,5 +9,5 @@ SELECT
     ROUND(AVG(runtime), 2) AS avg_runtime
 FROM movie
 WHERE release_date IS NOT NULL
-GROUP BY EXTRACT(YEAR FROM release_date)
+GROUP BY release_year
 ORDER BY release_year ASC;
