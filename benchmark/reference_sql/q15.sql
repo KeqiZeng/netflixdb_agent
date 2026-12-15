@@ -1,4 +1,4 @@
--- Q15. Find the top 20 TV shows by cumulative weekly views across all seasons.
+-- Find the top 20 TV shows by cumulative weekly views across all seasons.
 -- Requirements:
 --   - Join the tv_show, season and view_summary tables.
 --   - Only include WEEKLY records.
@@ -9,7 +9,8 @@
 --   - Calculate cumulative views and cumulative hours viewed.
 --   - Only include TV shows with at least two distinct seasons
 --     that have valid viewing records.
---   - Sort by total_views in descending order. Break tie by tv_show_id in ascending order
+--   - Sort by total_views in descending order.
+--   - Break ties by tv_show_id in ascending order.
 --   - Limit the result to 20 rows.
 --   - Output: tv_show_id, title, season_count, record_count, total_views, total_hours_viewed
 --   - Order sensitive: yes
@@ -29,6 +30,6 @@ JOIN view_summary AS v
     AND v.duration = 'WEEKLY'
 WHERE v.views IS NOT NULL
 GROUP BY t.id, t.title
-HAVING COUNT(DISTINCT s.season_number) >= 2
+HAVING COUNT(DISTINCT s.id) >= 2
 ORDER BY total_views DESC, tv_show_id ASC
 LIMIT 20;

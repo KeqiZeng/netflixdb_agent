@@ -1,4 +1,4 @@
--- Q12. Find the top 20 movies by cumulative views across all available weekly records.
+-- Find the top 20 movies by cumulative views across all available weekly records.
 -- Requirements:
 --   - Only include WEEKLY records.
 --   - Exclude records with NULL views.
@@ -6,6 +6,7 @@
 --   - Calculate total views, average views and the number of valid records.
 --   - Round average views to two decimal places.
 --   - Sort by total_views in descending order.
+--   - Break ties by movie_id in ascending order.
 --   - Limit the result to 20 rows.
 --   - Output: movie_id, title, runtime, total_views, avg_views, record_count
 --   - Order sensitive: yes
@@ -23,5 +24,5 @@ INNER JOIN view_summary AS v
     AND v.duration = 'WEEKLY'
 WHERE v.views IS NOT NULL
 GROUP BY m.id, m.title, m.runtime
-ORDER BY total_views DESC
+ORDER BY total_views DESC, movie_id ASC
 LIMIT 20;

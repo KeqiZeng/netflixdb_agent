@@ -1,4 +1,4 @@
--- Q13. Find all movies that have no weekly viewing records.
+-- Find all movies that have no weekly viewing records.
 -- Requirements:
 --   - Include movies with no viewing records at all.
 --   - Include movies that only have SEMI_ANNUALLY records.

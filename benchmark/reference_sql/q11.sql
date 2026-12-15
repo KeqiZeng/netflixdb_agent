@@ -1,9 +1,10 @@
--- Q11. Find the top 20 weekly movie viewing records by number of views.
+-- Find the top 20 weekly movie viewing records by number of views.
 -- Requirements:
 --   - Only include WEEKLY records.
 --   - Exclude records with NULL views.
 --   - A movie may appear multiple times.
---   - Sort by views in descending order. Breaking tie by ascending view summary id.
+--   - Sort by views in descending order.
+--   - Break ties by view_summary id in ascending order.
 --   - Limit the result to 20 rows.
 --   - Output: movie_id, title, runtime, start_date, end_date, views, hours_viewed
 --   - Order sensitive: yes
