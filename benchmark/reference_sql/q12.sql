@@ -21,6 +21,7 @@ FROM movie AS m
 INNER JOIN view_summary AS v
     ON m.id = v.movie_id
     AND v.duration = 'WEEKLY'
-GROUP BY m.id, m.title
+WHERE v.views IS NOT NULL
+GROUP BY m.id, m.title, m.runtime
 ORDER BY total_views DESC
 LIMIT 20;

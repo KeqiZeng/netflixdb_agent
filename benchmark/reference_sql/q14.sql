@@ -12,11 +12,11 @@
 SELECT
     t.id AS tv_show_id,
     t.title,
-    COUNT(DISTINCT s.season_number) AS season_count,
-    SUM(COALESCE(s.runtime)) AS total_runtime
+    COUNT(s.id) AS season_count,
+    SUM(COALESCE(s.runtime, 0)) AS total_runtime
 FROM tv_show AS t
 LEFT JOIN season AS s
     ON t.id = s.tv_show_id
 GROUP BY t.id, t.title
-ORDER BY season_count DESC, total_runtime ASC
+ORDER BY season_count DESC, total_runtime DESC
 LIMIT 20;

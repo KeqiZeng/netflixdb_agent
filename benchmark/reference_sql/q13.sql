@@ -16,7 +16,8 @@ SELECT
 FROM movie AS m
 LEFT JOIN view_summary AS v
     ON m.id = v.movie_id
-WHERE v.duration <> 'WEEKLY'
+    AND v.duration = 'WEEKLY'
+WHERE v.id IS NULL
 ORDER BY movie_id;
 
 -- Solution 2: NOT EXISTS
@@ -30,4 +31,5 @@ WHERE NOT EXISTS (
     FROM view_summary AS v
     WHERE m.id = v.movie_id
     AND v.duration = 'WEEKLY'
-);
+)
+ORDER BY movie_id;
